@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>胡图图 · 独立开发者</title>
+<meta name="description" content="胡图图的个人主页 — 独立开发 · 自托管爱好者">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-card: #111111;
+    --border: #232323;
+    --border-hover: #3a3a3a;
+    --text: #ededed;
+    --text-dim: #a1a1a1;
+    --text-faint: #666;
+    --accent: #7c6cff;
+    --accent2: #3ecf8e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(600px circle at 15% -10%, rgba(124,108,255,.13), transparent 60%),
+      radial-gradient(600px circle at 85% -10%, rgba(62,207,142,.08), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 96px 24px 48px;
+    position: relative;
+    z-index: 1;
+  }
+  header h1 {
+    font-size: 2.75rem;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    background: linear-gradient(120deg, #ededed 30%, #9b8cff 70%, #3ecf8e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  header p {
+    margin-top: 12px;
+    color: var(--text-dim);
+    font-size: 1.05rem;
+  }
+  header .divider {
+    margin-top: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 40%, var(--border) 80%);
+    opacity: .5;
+  }
+  section { margin-top: 56px; }
+  section > h2 {
+    font-size: .85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--text-faint);
+    margin-bottom: 20px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .2s ease, transform .2s ease, background .2s ease;
+  }
+  .card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-3px);
+    background: #161616;
+  }
+  .card .icon { font-size: 1.6rem; }
+  .card h3 {
+    margin-top: 14px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+  .card p {
+    margin-top: 6px;
+    color: var(--text-dim);
+    font-size: .9rem;
+    flex: 1;
+  }
+  .card .meta {
+    margin-top: 18px;
+    font-size: .78rem;
+    color: var(--text-faint);
+    word-break: break-all;
+  }
+  .card:hover .meta { color: var(--text-dim); }
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text-faint);
+    font-size: .8rem;
+    text-align: center;
+  }
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+    .wrap { padding-top: 64px; }
+    header h1 { font-size: 2.1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>胡图图</h1>
+    <p>独立开发 · 自托管爱好者</p>
+    <div class="divider"></div>
+  </header>
+
+  <section>
+    <h2>项目</h2>
+    <div class="grid">
+      <a class="card" href="https://github.com/hutututu008/haifeng-forum">
+        <span class="icon">🌊</span>
+        <h3>haifeng-forum</h3>
+        <p>海风论坛 — 零依赖极简论坛，轻量易部署。</p>
+        <span class="meta">github.com/hutututu008/haifeng-forum · haifeng-forum.hutushen.dpdns.org</span>
+      </a>
+      <a class="card" href="https://github.com/hutututu008/linklet">
+        <span class="icon">🔗</span>
+        <h3>linklet</h3>
+        <p>短链 — 自托管短链服务，生成与管理你的链接。</p>
+        <span class="meta">github.com/hutututu008/linklet · linklet.hutushen.dpdns.org</span>
+      </a>
+      <a class="card" href="https://github.com/hutututu008/pulsepage">
+        <span class="icon">📡</span>
+        <h3>pulsepage</h3>
+        <p>状态页 — 服务可用性监控，一眼看清每个服务是否在线。</p>
+        <span class="meta">github.com/hutututu008/pulsepage · pulsepage.hutushen.dpdns.org</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>© 2026 hutututu008</footer>
+</div>
+</body>
+</html>
